@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Example - Mentor Mentee</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #a8e6cf, #dcedc1);
+            min-height: 100vh;
+        }
+
+        /* Main Navigation Bar */
+        .main-navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        /* Brand/Logo Section */
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .navbar-logo {
+            width: 50px;
+            height: 50px;
+            background-color: #a8e6cf;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .navbar-title {
+            font-size: 22px;
+            color: #3e6b4f;
+            font-weight: 600;
+        }
+
+        /* Navigation Links */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            list-style: none;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            color: #3e6b4f;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: 0.3s;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .nav-link:hover {
+            background: #f9fdf9;
+            color: #7fae92;
+        }
+
+        .nav-link.active {
+            background: #7fae92;
+            color: white;
+        }
+
+        .nav-icon {
+            font-size: 18px;
+        }
+
+        /* Notification Badge */
+        .notification-badge {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            background: #f44336;
+            color: white;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        /* User Menu */
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 15px;
+            background: #f9fdf9;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .user-profile:hover {
+            background: #e8f5e9;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #a8e6cf, #7fae92);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .user-name {
+            color: #3e6b4f;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .dropdown-arrow {
+            color: #7fae92;
+            font-size: 12px;
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 55px;
+            right: 0;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            min-width: 200px;
+            display: none;
+            overflow: hidden;
+        }
+
+        .dropdown-menu.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown-item {
+            padding: 12px 20px;
+            color: #3e6b4f;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .dropdown-item:hover {
+            background: #f9fdf9;
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: #e8f5e9;
+            margin: 5px 0;
+        }
+
+        .dropdown-item.danger {
+            color: #f44336;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            font-size: 28px;
+            color: #3e6b4f;
+            cursor: pointer;
+        }
+
+        /* Mobile Navigation */
+        @media (max-width: 968px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 280px;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                padding: 20px 0;
+                gap: 0;
+                box-shadow: 5px 0 20px rgba(0,0,0,0.1);
+                transition: 0.3s;
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-item {
+                width: 100%;
+            }
+
+            .nav-link {
+                width: 100%;
+                padding: 15px 25px;
+                border-radius: 0;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .navbar-title {
+                font-size: 18px;
+            }
+
+            .navbar-logo {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+        }
+
+        /* Demo Content
+        .demo-content {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .demo-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .demo-card h1 {
+            color: #3e6b4f;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .demo-card p {
+            color: #7fae92;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .code-block {
+            background: #f9fdf9;
+            border: 2px solid #e8f5e9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: left;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            color: #3e6b4f;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+        } */
+    </style>
+</head>
+<body>
+    <!-- Main Navigation Bar -->
+    <nav class="main-navbar">
+        <div class="navbar-container">
+            <!-- Brand/Logo -->
+            <a href="./mentor-dashboard.html" class="navbar-brand">
+                <div class="navbar-logo">L</div>
+                <span class="navbar-title">Mentor - Mentee</span>
+            </a>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+
+            <!-- Navigation Menu -->
+            <ul class="nav-menu" id="navMenu">
+                <!-- Links will be dynamically loaded based on role -->
+            </ul>
+
+            <!-- User Menu -->
+            <div class="user-menu">
+                <span class="role-badge" id="roleBadge">User</span>
+                <div class="user-profile" onclick="toggleDropdown(event)">
+                    <div class="user-avatar">JD</div>
+                    <span class="user-name">John Doe</span>
+                    <span class="dropdown-arrow">▼</span>
+                </div>
+
+                <!-- Dropdown Menu -->
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <a href="./profile.html" class="dropdown-item">
+                        <span>👤</span>
+                        <span>My Profile</span>
+                    </a>
+                    <a href="./settings.html" class="dropdown-item">
+                        <span>⚙️</span>
+                        <span>Settings</span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" class="dropdown-item" onclick="event.preventDefault(); alert('Help & Support')">
+                        <span>❓</span>
+                        <span>Help & Support</span>
+                    </a>
+                    <a href="#" class="dropdown-item" onclick="event.preventDefault(); alert('Report Issue')">
+                        <span>🐛</span>
+                        <span>Report an Issue</span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" class="dropdown-item danger" onclick="event.preventDefault(); logout()">
+                        <span>🚪</span>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Demo Content -->
+    <!-- <div class="demo-content">
+        <div class="demo-card">
+            <h1>Universal Navigation Menu</h1>
+            <p>This navigation bar can be copied and used across all your pages. It includes responsive design, dropdown menus, notification badges, and smooth animations.</p>
+
+            <div class="code-block">
+                <pre>
+<strong>📁 Complete Navigation Structure:</strong>
+
+<strong>Main Navigation Links:</strong>
+🏠 Dashboard       → ../dashboard/dashboard.html
+🔍 Find Matches    → ../search/search.html
+💬 Messages        → ../messages/messages.html (Enhanced with video/voice/files)
+🎯 Goals           → ../goals/goals.html
+👤 Profile         → ../profile/profile.html
+
+<strong>Dropdown Menu Links:</strong>
+👤 My Profile      → ../profile/profile.html
+⚙️ Settings        → ../settings/settings.html
+❓ Help & Support  → (Coming Soon)
+🐛 Report Issue    → (Coming Soon)
+🚪 Logout          → Clears session and returns to login
+
+<strong>Other Pages:</strong>
+🤖 AI Recommendations → ../recommendations/ai-recommendations.html
+🔐 Login             → ../login page/login.html
+📝 Sign Up           → ../signup page/signUp.html
+🔑 Forgot Password   → ../auth/forgot-password.html
+🏡 Welcome/Home      → ../index.html
+
+<strong>❌ Removed Pages:</strong>
+📅 Session Scheduler → REMOVED (as requested)
+
+<strong>📋 How to Use This Navbar on Each Page:</strong>
+
+1. Copy the entire &lt;nav&gt; section (lines 40-110)
+2. Copy the CSS styles (lines 6-300)
+3. Copy the JavaScript (lines 400-450)
+4. Paste into your page
+5. Adjust the "active" class based on current page:
+   
+   Example for Dashboard:
+   &lt;a href="../dashboard/dashboard.html" class="nav-link active"&gt;
+
+6. Update relative paths if needed based on folder depth
+
+<strong>🎨 Features:</strong>
+✅ Direct HTML links (no JavaScript required for navigation)
+✅ Works with browser back/forward buttons
+✅ Mobile responsive hamburger menu
+✅ User dropdown with profile links
+✅ Notification badges on Messages
+✅ Sticky navbar (stays on top while scrolling)
+✅ Active page indicator
+✅ Logout functionality with confirmation
+✅ Automatic user name/avatar from localStorage
+
+<strong>🔧 Dynamic Elements:</strong>
+• User name loads from localStorage
+• User initials auto-generated for avatar
+• Notification count can be updated dynamically
+• Active link highlights current page
+                </pre>
+            </div>
+        </div>
+    </div> -->
+
+    <script>
+        // Navigation Functions
+        const pageRoutes = {
+            'welcome': '../index.html', 
+            'dashboard': '../dashboard/dashboard.html',
+            'profile': './profile.html',
+            'messages': './messaging.html',
+            'search': './mentor-search.html',
+            'goals': './goal-tracker.html',
+            'settings': './settings.html',
+            'recommendations': './ai-recommendations.html'
+        };
+
+        function navigateTo(page) {
+            event.preventDefault();
+            
+            // Navigate to page immediately
+            if (pageRoutes[page]) {
+                window.location.href = pageRoutes[page];
+            }
+            
+            // Close mobile menu
+            document.getElementById('navMenu').classList.remove('active');
+        }
+
+        // Toggle Dropdown Menu
+        function toggleDropdown(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            const dropdown = document.getElementById('dropdownMenu');
+            dropdown.classList.toggle('active');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('dropdownMenu');
+            const userProfile = document.querySelector('.user-profile');
+            
+            if (!userProfile.contains(event.target) && !dropdown.contains(event.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+
+        // Prevent dropdown from closing when clicking inside it
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropdown = document.getElementById('dropdownMenu');
+            if (dropdown) {
+                dropdown.addEventListener('click', function(event) {
+                    event.stopPropagation();
+                });
+            }
+        });
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        // Logout Function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('username');
+                localStorage.removeItem('role');
+                window.location.href = '../login page/login.html';
+            }
+        }
+
+        // Load user data and build navigation
+        window.addEventListener('DOMContentLoaded', function() {
+            const username = localStorage.getItem('username') || localStorage.getItem('fullName') || 'John Doe';
+            const role = localStorage.getItem('role') || 'Mentee';
+            const initials = username.split(' ').map(n => n[0]).join('').toUpperCase();
+            
+            document.querySelector('.user-name').textContent = username;
+            document.querySelector('.user-avatar').textContent = initials;
+            
+            // Update role badge
+            const roleBadge = document.getElementById('roleBadge');
+            if (roleBadge) {
+                roleBadge.textContent = `🎓 ${role}`;
+                roleBadge.className = `role-badge ${role.toLowerCase()}`;
+            }
+            
+            // Build navigation based on role
+            buildNavigation(role);
+        });
+
+        function buildNavigation(role) {
+            const navMenu = document.getElementById('navMenu');
+            const currentPage = window.location.pathname;
+            
+            let menuItems = [];
+            
+            if (role === 'Mentor') {
+                menuItems = [
+                    { icon: '🏠', text: 'Dashboard', href: './mentor-dashboard.html' },
+                    { icon: '👥', text: 'My Mentees', href: './my-mentees.html' },
+                    { icon: '💬', text: 'Messages', href: './messaging.html', badge: 8 },
+                    { icon: '📊', text: 'Analytics', href: './mentor-analytics.html' },
+                    { icon: '👤', text: 'Profile', href: './profile.html' }
+                ];
+            } else {
+                menuItems = [
+                    { icon: '🏠', text: 'Dashboard', href: './mentee-dashboard.html' },
+                    { icon: '🔍', text: 'Find Mentors', href: './mentor-search.html' },
+                    { icon: '💬', text: 'Messages', href: './messaging.html', badge: 8 },
+                    { icon: '🎯', text: 'My Goals', href: './goal-tracker.html' },
+                    { icon: '👤', text: 'Profile', href: './profile.html' }
+                ];
+            }
+            
+            navMenu.innerHTML = '';
+            
+            menuItems.forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'nav-item';
+                
+                const isActive = currentPage.includes(item.href.split('/').pop().replace('.html', ''));
+                
+                li.innerHTML = `
+                    <a href="${item.href}" class="nav-link${isActive ? ' active' : ''}">
+                        <span class="nav-icon">${item.icon}</span>
+                        <span>${item.text}</span>
+                        ${item.badge ? `<span class="notification-badge">${item.badge}</span>` : ''}
+                    </a>
+                `;
+                
+                navMenu.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>

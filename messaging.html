@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - Mentor Mentee</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #a8e6cf, #dcedc1);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: white;
+            padding: 20px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .navbar-logo {
+            width: 50px;
+            height: 50px;
+            background-color: #a8e6cf;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .navbar-title {
+            font-size: 24px;
+            color: #3e6b4f;
+            font-weight: 600;
+        }
+
+        .navbar-actions button {
+            padding: 10px 20px;
+            background: transparent;
+            color: #3e6b4f;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .navbar-actions button:hover {
+            color: #7fae92;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+            height: calc(100vh - 130px);
+        }
+
+        .messages-wrapper {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 20px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .conversations-list {
+            background: #f9fdf9;
+            border-right: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .conversations-header {
+            padding: 25px 20px;
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .conversations-header h2 {
+            color: #3e6b4f;
+            margin-bottom: 15px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #7fae92;
+        }
+
+        .conversations-container {
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .conversation-item {
+            padding: 18px 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            border-bottom: 1px solid #e8f5e9;
+            position: relative;
+        }
+
+        .conversation-item:hover {
+            background: white;
+        }
+
+        .conversation-item.active {
+            background: white;
+            border-left: 4px solid #7fae92;
+        }
+
+        .conversation-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #a8e6cf, #7fae92);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: white;
+            float: left;
+            margin-right: 15px;
+        }
+
+        .conversation-info {
+            overflow: hidden;
+        }
+
+        .conversation-name {
+            color: #3e6b4f;
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .conversation-time {
+            font-size: 12px;
+            color: #7fae92;
+        }
+
+        .conversation-preview {
+            color: #7fae92;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .unread-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #7fae92;
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .chat-header {
+            padding: 25px 30px;
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #a8e6cf, #7fae92);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: white;
+        }
+
+        .chat-user-details h3 {
+            color: #3e6b4f;
+            margin-bottom: 3px;
+        }
+
+        .chat-user-status {
+            color: #7fae92;
+            font-size: 13px;
+        }
+
+        .online-status {
+            color: #4caf50;
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            width: 45px;
+            height: 45px;
+            background: #f9fdf9;
+            border: 2px solid #e0e0e0;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #7fae92;
+            border-color: #7fae92;
+            color: white;
+        }
+
+        .action-btn.active {
+            background: #7fae92;
+            border-color: #7fae92;
+            color: white;
+        }
+
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+            background: #fafffe;
+        }
+
+        .message {
+            display: flex;
+            margin-bottom: 20px;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.sent {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 60%;
+            padding: 15px 18px;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .message.received .message-content {
+            background: white;
+            color: #3e6b4f;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .message.sent .message-content {
+            background: #7fae92;
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 11px;
+            margin-top: 5px;
+            opacity: 0.7;
+        }
+
+        .voice-message {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .message.sent .voice-message {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .play-btn {
+            width: 35px;
+            height: 35px;
+            background: #7fae92;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .message.sent .play-btn {
+            background: white;
+            color: #7fae92;
+        }
+
+        .voice-waveform {
+            flex: 1;
+            height: 30px;
+            background: linear-gradient(90deg, #7fae92 0%, #a8e6cf 50%, #7fae92 100%);
+            border-radius: 15px;
+            opacity: 0.3;
+        }
+
+        .voice-duration {
+            font-size: 12px;
+            color: #7fae92;
+        }
+
+        .message.sent .voice-duration {
+            color: white;
+        }
+
+        .file-attachment {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .file-attachment:hover {
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .message.sent .file-attachment {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .file-icon {
+            width: 45px;
+            height: 45px;
+            background: #a8e6cf;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .file-info {
+            flex: 1;
+        }
+
+        .file-name {
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .file-size {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .download-btn {
+            width: 35px;
+            height: 35px;
+            background: #7fae92;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .message-input-area {
+            padding: 20px 30px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .input-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .input-btn {
+            width: 40px;
+            height: 40px;
+            background: #f9fdf9;
+            border: 2px solid #e0e0e0;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: 0.3s;
+            color: #7fae92;
+        }
+
+        .input-btn:hover {
+            background: #e8f5e9;
+            border-color: #7fae92;
+        }
+
+        .input-btn.recording {
+            background: #f44336;
+            border-color: #f44336;
+            color: white;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 14px;
+            resize: none;
+            font-family: inherit;
+            transition: 0.3s;
+            max-height: 120px;
+        }
+
+        .message-input:focus {
+            outline: none;
+            border-color: #7fae92;
+        }
+
+        .send-btn {
+            width: 45px;
+            height: 45px;
+            background: #7fae92;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .send-btn:hover {
+            background: #3e6b4f;
+            transform: scale(1.05);
+        }
+
+        .video-call-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .video-call-overlay.active {
+            display: flex;
+        }
+
+        .video-call-container {
+            width: 90%;
+            max-width: 1200px;
+            height: 80vh;
+            background: #1a1a1a;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-video {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .self-video {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 250px;
+            height: 180px;
+            background: linear-gradient(135deg, #7fae92, #a8e6cf);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .video-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+
+        .video-btn {
+            width: 60px;
+            height: 60px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-btn.mute {
+            background: white;
+            color: #3e6b4f;
+        }
+
+        .video-btn.mute.active {
+            background: #f44336;
+            color: white;
+        }
+
+        .video-btn.end-call {
+            background: #f44336;
+            color: white;
+        }
+
+        .video-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .call-info {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            color: white;
+        }
+
+        .call-name {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .call-duration {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .messages-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .conversations-list {
+                display: none;
+            }
+
+            .self-video {
+                width: 150px;
+                height: 110px;
+            }
+
+            .video-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- <nav class="navbar">
+        <div class="navbar-brand" onclick="goToDashboard()">
+            <div class="navbar-logo">L</div>
+            <span class="navbar-title">Mentor - Mentee</span>
+        </div>
+        <div class="navbar-actions">
+            <button onclick="goToDashboard()">Dashboard</button>
+            <button onclick="goToProfile()">Profile</button>
+            <button onclick="goToSettings()">Settings</button>
+        </div>
+    </nav> -->
+    <!-- Navbar Container -->
+    <div id="navbarContainer"></div>
+    
+    <!-- Load navbar -->
+    <script>
+        fetch('./nav-menu.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('navbarContainer').innerHTML = html;
+            })
+            .catch(err => console.error('Failed to load navbar:', err));
+    </script>
+
+
+    <div class="container">
+        <div class="messages-wrapper">
+            <div class="conversations-list">
+                <div class="conversations-header">
+                    <h2>Messages</h2>
+                    <input type="text" class="search-box" placeholder="Search conversations...">
+                </div>
+                <div class="conversations-container">
+                    <div class="conversation-item active" onclick="openChat('Sarah Johnson', '👩')">
+                        <div class="conversation-avatar">👩</div>
+                        <div class="conversation-info">
+                            <div class="conversation-name">
+                                Sarah Johnson
+                                <span class="conversation-time">2m ago</span>
+                            </div>
+                            <div class="conversation-preview">Voice message (0:15)</div>
+                        </div>
+                        <span class="unread-badge">2</span>
+                    </div>
+
+                    <div class="conversation-item" onclick="openChat('Michael Chen', '👨')">
+                        <div class="conversation-avatar">👨</div>
+                        <div class="conversation-info">
+                            <div class="conversation-name">
+                                Michael Chen
+                                <span class="conversation-time">1h ago</span>
+                            </div>
+                            <div class="conversation-preview">📎 Shared a file</div>
+                        </div>
+                    </div>
+
+                    <div class="conversation-item" onclick="openChat('Emily Davis', '👧')">
+                        <div class="conversation-avatar">👧</div>
+                        <div class="conversation-info">
+                            <div class="conversation-name">
+                                Emily Davis
+                                <span class="conversation-time">3h ago</span>
+                            </div>
+                            <div class="conversation-preview">Thanks for the session!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-area">
+                <div class="chat-header">
+                    <div class="chat-user-info">
+                        <div class="chat-avatar">👩</div>
+                        <div class="chat-user-details">
+                            <h3 id="chatUserName">Sarah Johnson</h3>
+                            <span class="chat-user-status online-status">● Online</span>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="action-btn" onclick="startVideoCall()" title="Video Call">📹</button>
+                        <button class="action-btn" onclick="startAudioCall()" title="Audio Call">📞</button>
+                        <button class="action-btn" onclick="alert('Schedule session')" title="Schedule">📅</button>
+                    </div>
+                </div>
+
+                <div class="messages-container" id="messagesContainer">
+                    <div class="message received">
+                        <div class="message-content">
+                            <div>Hi! Looking forward to our session tomorrow.</div>
+                            <div class="message-time">10:30 AM</div>
+                        </div>
+                    </div>
+
+                    <div class="message sent">
+                        <div class="message-content">
+                            <div>Me too! I've prepared some great topics.</div>
+                            <div class="message-time">10:32 AM</div>
+                        </div>
+                    </div>
+
+                    <div class="message received">
+                        <div class="message-content">
+                            <div class="voice-message">
+                                <button class="play-btn" onclick="playVoiceMessage(this)">▶</button>
+                                <div class="voice-waveform"></div>
+                                <span class="voice-duration">0:15</span>
+                            </div>
+                            <div class="message-time">10:35 AM</div>
+                        </div>
+                    </div>
+
+                    <div class="message sent">
+                        <div class="message-content">
+                            <div class="file-attachment">
+                                <div class="file-icon">📄</div>
+                                <div class="file-info">
+                                    <div class="file-name">Session_Agenda.pdf</div>
+                                    <div class="file-size">245 KB</div>
+                                </div>
+                                <button class="download-btn">⬇</button>
+                            </div>
+                            <div class="message-time">10:37 AM</div>
+                        </div>
+                    </div>
+
+                    <div class="message received">
+                        <div class="message-content">
+                            <div>Perfect! I'll review it before tomorrow.</div>
+                            <div class="message-time">10:40 AM</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message-input-area">
+                    <div class="input-actions">
+                        <button class="input-btn" onclick="triggerFileUpload()" title="Attach file">📎</button>
+                        <input type="file" id="fileInput" onchange="handleFileUpload(this)" accept="*/*">
+                        <button class="input-btn" id="voiceBtn" onclick="toggleVoiceRecording()" title="Voice message">🎤</button>
+                    </div>
+                    <textarea class="message-input" id="messageInput" placeholder="Type your message..." rows="1" onkeypress="handleKeyPress(event)"></textarea>
+                    <button class="send-btn" onclick="sendMessage()">➤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Call Overlay -->
+    <div class="video-call-overlay" id="videoCallOverlay">
+        <div class="video-call-container">
+            <div class="call-info">
+                <div class="call-name" id="callName">Sarah Johnson</div>
+                <div class="call-duration" id="callDuration">00:00</div>
+            </div>
+            
+            <div class="main-video">
+                <div>📹 Video Call Active</div>
+            </div>
+            
+            <div class="self-video">
+                <div>You</div>
+            </div>
+            
+            <div class="video-controls">
+                <button class="video-btn mute" id="muteBtn" onclick="toggleMute()" title="Mute">🎤</button>
+                <button class="video-btn end-call" onclick="endCall()" title="End Call">📞</button>
+                <button class="video-btn mute" id="videoToggle" onclick="toggleVideo()" title="Camera">📹</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isRecording = false;
+        let recordingStartTime;
+        let callStartTime;
+        let callTimer;
+
+        function goToDashboard() {
+            const role = localStorage.getItem('role');
+            if (role === 'Mentor') {
+                window.location.href = './mentor-dashboard.html';
+            } else {
+                window.location.href = './mentee-dashboard.html';
+            }
+        }
+
+        function goToProfile() {
+            window.location.href = './profile.html';
+        }
+
+        function goToSettings() {
+            window.location.href = './settings.html';
+        }
+
+        function openChat(name, avatar) {
+            document.getElementById('chatUserName').textContent = name;
+            document.querySelector('.chat-avatar').textContent = avatar;
+            
+            document.querySelectorAll('.conversation-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            event.currentTarget.classList.add('active');
+            
+            const badge = event.currentTarget.querySelector('.unread-badge');
+            if (badge) badge.remove();
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (message === '') return;
+            
+            const messagesContainer = document.getElementById('messagesContainer');
+            const now = new Date();
+            const time = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message sent';
+            messageDiv.innerHTML = `
+                <div class="message-content">
+                    <div>${message}</div>
+                    <div class="message-time">${time}</div>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            input.value = '';
+            input.style.height = 'auto';
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        function triggerFileUpload() {
+            document.getElementById('fileInput').click();
+        }
+
+        function handleFileUpload(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const messagesContainer = document.getElementById('messagesContainer');
+            const now = new Date();
+            const time = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            
+            const fileSize = (file.size / 1024).toFixed(0) + ' KB';
+            const fileIcon = getFileIcon(file.type);
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message sent';
+            messageDiv.innerHTML = `
+                <div class="message-content">
+                    <div class="file-attachment">
+                        <div class="file-icon">${fileIcon}</div>
+                        <div class="file-info">
+                            <div class="file-name">${file.name}</div>
+                            <div class="file-size">${fileSize}</div>
+                        </div>
+                        <button class="download-btn">⬇</button>
+                    </div>
+                    <div class="message-time">${time}</div>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            input.value = '';
+        }
+
+        function getFileIcon(fileType) {
+            if (fileType.includes('pdf')) return '📄';
+            if (fileType.includes('image')) return '🖼️';
+            if (fileType.includes('video')) return '🎥';
+            if (fileType.includes('audio')) return '🎵';
+            if (fileType.includes('zip') || fileType.includes('rar')) return '📦';
+            return '📁';
+        }
+
+        function toggleVoiceRecording() {
+            const voiceBtn = document.getElementById('voiceBtn');
+            
+            if (!isRecording) {
+                isRecording = true;
+                recordingStartTime = Date.now();
+                voiceBtn.classList.add('recording');
+                alert('Recording started... Click again to stop and send.');
+            } else {
+                isRecording = false;
+                voiceBtn.classList.remove('recording');
+                
+                const duration = Math.floor((Date.now() - recordingStartTime) / 1000);
+                sendVoiceMessage(duration);
+            }
+        }
+
+        function sendVoiceMessage(duration) {
+            const messagesContainer = document.getElementById('messagesContainer');
+            const now = new Date();
+            const time = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message sent';
+            messageDiv.innerHTML = `
+                <div class="message-content">
+                    <div class="voice-message">
+                        <button class="play-btn" onclick="playVoiceMessage(this)">▶</button>
+                        <div class="voice-waveform"></div>
+                        <span class="voice-duration">0:${duration.toString().padStart(2, '0')}</span>
+                    </div>
+                    <div class="message-time">${time}</div>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function playVoiceMessage(btn) {
+            if (btn.textContent === '▶') {
+                btn.textContent = '⏸';
+                setTimeout(() => {
+                    btn.textContent = '▶';
+                }, 2000);
+            } else {
+                btn.textContent = '▶';
+            }
+        }
+
+        function startVideoCall() {
+            document.getElementById('videoCallOverlay').classList.add('active');
+            document.getElementById('callName').textContent = document.getElementById('chatUserName').textContent;
+            callStartTime = Date.now();
+            startCallTimer();
+        }
+
+        function startAudioCall() {
+            alert('Audio call feature - similar to video call but audio only');
+            startVideoCall();
+        }
+
+        function startCallTimer() {
+            callTimer = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - callStartTime) / 1000);
+                const minutes = Math.floor(elapsed / 60);
+                const seconds = elapsed % 60;
+                document.getElementById('callDuration').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        function endCall() {
+            document.getElementById('videoCallOverlay').classList.remove('active');
+            clearInterval(callTimer);
+            alert('Call ended');
+        }
+
+        function toggleMute() {
+            const muteBtn = document.getElementById('muteBtn');
+            muteBtn.classList.toggle('active');
+            
+            if (muteBtn.classList.contains('active')) {
+                alert('Microphone muted');
+            } else {
+                alert('Microphone unmuted');
+            }
+        }
+
+        function toggleVideo() {
+            const videoToggle = document.getElementById('videoToggle');
+            videoToggle.classList.toggle('active');
+            
+            if (videoToggle.classList.contains('active')) {
+                alert('Camera off');
+            } else {
+                alert('Camera on');
+            }
+        }
+
+        // Auto-resize textarea
+        document.getElementById('messageInput').addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+    </script>
+    <script>
+fetch('../nav-menu.html')
+.then(response => response.text())
+.then(html => {
+    document.getElementById('navbarContainer').innerHTML = html;
+
+    initializeNavbar(); // run navbar JS
+})
+.catch(err => console.error('Failed to load navbar:', err));
+
+
+function initializeNavbar(){
+
+    const userProfile = document.querySelector(".user-profile");
+    const dropdownMenu = document.getElementById("dropdownMenu");
+
+    if(userProfile){
+        userProfile.addEventListener("click", function(e){
+            e.stopPropagation();
+            dropdownMenu.classList.toggle("active");
+        });
+    }
+
+    document.addEventListener("click", function(e){
+        if(userProfile && !userProfile.contains(e.target)){
+            dropdownMenu.classList.remove("active");
+        }
+    });
+
+}
+</script>
+</body>
+</html>

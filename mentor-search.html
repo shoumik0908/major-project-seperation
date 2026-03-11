@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Matches - Mentor Mentee</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #a8e6cf, #dcedc1);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: white;
+            padding: 20px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .navbar-logo {
+            width: 50px;
+            height: 50px;
+            background-color: #a8e6cf;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .navbar-title {
+            font-size: 24px;
+            color: #3e6b4f;
+            font-weight: 600;
+        }
+
+        .navbar-actions button {
+            padding: 10px 20px;
+            background: transparent;
+            color: #3e6b4f;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+            margin-left: 10px;
+        }
+
+        .navbar-actions button:hover {
+            color: #7fae92;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            color: #3e6b4f;
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #7fae92;
+            font-size: 18px;
+        }
+
+        #pageTitle {
+            color: #3e6b4f;
+        }
+
+        #pageDescription {
+            color: #7fae92;
+        }
+
+        .search-filter-section {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #7fae92;
+        }
+
+        .search-btn {
+            padding: 15px 35px;
+            background: #7fae92;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search-btn:hover {
+            background: #3e6b4f;
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .filter-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #3e6b4f;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter-group select:focus {
+            outline: none;
+            border-color: #7fae92;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .results-count {
+            color: #7fae92;
+            font-size: 16px;
+        }
+
+        .sort-dropdown {
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            color: #3e6b4f;
+            cursor: pointer;
+        }
+
+        .matches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .match-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .match-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .match-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #7fae92;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .match-badge.recommended {
+            background: #ffd700;
+            color: #3e6b4f;
+        }
+
+        .match-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #a8e6cf, #7fae92);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            margin: 0 auto 20px;
+            color: white;
+        }
+
+        .match-name {
+            text-align: center;
+            color: #3e6b4f;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .match-title {
+            text-align: center;
+            color: #7fae92;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .match-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 15px 0;
+            border-top: 1px solid #e8f5e9;
+            border-bottom: 1px solid #e8f5e9;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            color: #3e6b4f;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .stat-label {
+            color: #7fae92;
+            font-size: 12px;
+        }
+
+        .match-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .skill-tag {
+            padding: 6px 12px;
+            background: #a8e6cf;
+            color: #3e6b4f;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+
+        .match-bio {
+            color: #7fae92;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .match-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            flex: 1;
+            padding: 12px;
+            background: #7fae92;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #3e6b4f;
+        }
+
+        .btn-secondary {
+            padding: 12px;
+            background: transparent;
+            color: #7fae92;
+            border: 2px solid #7fae92;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #f9fdf9;
+        }
+
+        .match-percentage {
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            background: #e8f5e9;
+            border-radius: 10px;
+        }
+
+        .percentage-value {
+            color: #3e6b4f;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .percentage-label {
+            color: #7fae92;
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+
+            .matches-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand" onclick="goToDashboard()">
+            <div class="navbar-logo">L</div>
+            <span class="navbar-title">Mentor - Mentee</span>
+        </div>
+        <div class="navbar-actions">
+            <button onclick="goToDashboard()">Dashboard</button>
+            <button onclick="goToProfile()">Profile</button>
+            <button onclick="goToMessages()">Messages</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1 id="pageTitle">Find Your Perfect Match</h1>
+            <p id="pageDescription">Connect with experienced mentors or passionate mentees</p>
+        </div>
+
+        <div class="search-filter-section">
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="Search by name, skills, or industry..." id="searchInput">
+                <button class="search-btn" onclick="searchMatches()">🔍 Search</button>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <select id="industryFilter" onchange="applyFilters()">
+                        <option value="">All Industries</option>
+                        <option value="technology">Technology</option>
+                        <option value="business">Business</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="education">Education</option>
+                        <option value="finance">Finance</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="experienceFilter" onchange="applyFilters()">
+                        <option value="">All Experience Levels</option>
+                        <option value="0-2">0-2 years</option>
+                        <option value="3-5">3-5 years</option>
+                        <option value="6-10">6-10 years</option>
+                        <option value="10+">10+ years</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="availabilityFilter" onchange="applyFilters()">
+                        <option value="">Any Availability</option>
+                        <option value="immediate">Immediate</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="biweekly">Bi-weekly</option>
+                        <option value="monthly">Monthly</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-header">
+            <span class="results-count" id="resultsCount">Showing 6 matches</span>
+            <select class="sort-dropdown" onchange="sortMatches(this.value)">
+                <option value="relevance">Sort by Relevance</option>
+                <option value="rating">Highest Rated</option>
+                <option value="experience">Most Experienced</option>
+                <option value="sessions">Most Sessions</option>
+            </select>
+        </div>
+
+        <div class="matches-grid" id="matchesGrid">
+            <div class="match-card">
+                <span class="match-badge recommended">⭐ Recommended</span>
+                <div class="match-avatar">👩</div>
+                <h3 class="match-name">Dr. Sarah Mitchell</h3>
+                <p class="match-title">Senior Software Architect • Technology</p>
+                
+                <div class="match-stats">
+                    <div class="stat">
+                        <div class="stat-value">15+</div>
+                        <div class="stat-label">Years Exp.</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">4.9</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">127</div>
+                        <div class="stat-label">Sessions</div>
+                    </div>
+                </div>
+
+                <div class="match-skills">
+                    <span class="skill-tag">Leadership</span>
+                    <span class="skill-tag">System Design</span>
+                    <span class="skill-tag">Career Growth</span>
+                </div>
+
+                <p class="match-bio">Passionate about helping developers advance their careers. Specializing in technical leadership and system architecture.</p>
+
+                <div class="match-percentage">
+                    <div class="percentage-value">95%</div>
+                    <div class="percentage-label">Match Score</div>
+                </div>
+
+                <div class="match-actions">
+                    <button class="btn-primary" onclick="sendConnectionRequest('Dr. Sarah Mitchell')">Connect</button>
+                    <button class="btn-secondary" onclick="viewProfile('Dr. Sarah Mitchell')">👁️</button>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <span class="match-badge">Available</span>
+                <div class="match-avatar">👨</div>
+                <h3 class="match-name">James Rodriguez</h3>
+                <p class="match-title">Product Manager • Business</p>
+                
+                <div class="match-stats">
+                    <div class="stat">
+                        <div class="stat-value">10+</div>
+                        <div class="stat-label">Years Exp.</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">4.8</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">89</div>
+                        <div class="stat-label">Sessions</div>
+                    </div>
+                </div>
+
+                <div class="match-skills">
+                    <span class="skill-tag">Product Strategy</span>
+                    <span class="skill-tag">Agile</span>
+                    <span class="skill-tag">Data Analysis</span>
+                </div>
+
+                <p class="match-bio">Former startup founder turned product leader. Love sharing insights on building successful products.</p>
+
+                <div class="match-percentage">
+                    <div class="percentage-value">88%</div>
+                    <div class="percentage-label">Match Score</div>
+                </div>
+
+                <div class="match-actions">
+                    <button class="btn-primary" onclick="sendConnectionRequest('James Rodriguez')">Connect</button>
+                    <button class="btn-secondary" onclick="viewProfile('James Rodriguez')">👁️</button>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <span class="match-badge">Available</span>
+                <div class="match-avatar">👩</div>
+                <h3 class="match-name">Linda Chen</h3>
+                <p class="match-title">Marketing Director • Business</p>
+                
+                <div class="match-stats">
+                    <div class="stat">
+                        <div class="stat-value">12+</div>
+                        <div class="stat-label">Years Exp.</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">4.9</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">145</div>
+                        <div class="stat-label">Sessions</div>
+                    </div>
+                </div>
+
+                <div class="match-skills">
+                    <span class="skill-tag">Digital Marketing</span>
+                    <span class="skill-tag">Brand Strategy</span>
+                    <span class="skill-tag">Content</span>
+                </div>
+
+                <p class="match-bio">Expert in digital transformation and brand building. Mentored over 50 marketing professionals.</p>
+
+                <div class="match-percentage">
+                    <div class="percentage-value">92%</div>
+                    <div class="percentage-label">Match Score</div>
+                </div>
+
+                <div class="match-actions">
+                    <button class="btn-primary" onclick="sendConnectionRequest('Linda Chen')">Connect</button>
+                    <button class="btn-secondary" onclick="viewProfile('Linda Chen')">👁️</button>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <span class="match-badge recommended">⭐ Recommended</span>
+                <div class="match-avatar">🧑</div>
+                <h3 class="match-name">Alex Thompson</h3>
+                <p class="match-title">UX Design Lead • Technology</p>
+                
+                <div class="match-stats">
+                    <div class="stat">
+                        <div class="stat-value">8+</div>
+                        <div class="stat-label">Years Exp.</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">4.7</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">67</div>
+                        <div class="stat-label">Sessions</div>
+                    </div>
+                </div>
+
+                <div class="match-skills">
+                    <span class="skill-tag">UI/UX Design</span>
+                    <span class="skill-tag">User Research</span>
+                    <span class="skill-tag">Prototyping</span>
+                </div>
+
+                <p class="match-bio">Award-winning designer passionate about creating intuitive user experiences and mentoring new designers.</p>
+
+                <div class="match-percentage">
+                    <div class="percentage-value">90%</div>
+                    <div class="percentage-label">Match Score</div>
+                </div>
+
+                <div class="match-actions">
+                    <button class="btn-primary" onclick="sendConnectionRequest('Alex Thompson')">Connect</button>
+                    <button class="btn-secondary" onclick="viewProfile('Alex Thompson')">👁️</button>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <span class="match-badge">Available</span>
+                <div class="match-avatar">👨</div>
+                <h3 class="match-name">Michael Park</h3>
+                <p class="match-title">Financial Analyst • Finance</p>
+                
+                <div class="match-stats">
+                    <div class="stat">
+                        <div class="stat-value">7+</div>
+                        <div class="stat-label">Years Exp.</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">4.6</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">52</div>
+                        <div class="stat-label">Sessions</div>
+                    </div>
+                </div>
+
+                <div class="match-skills">
+                    <span class="skill-tag">Investment</span>
+                    <span class="skill-tag">Risk Management</span>
+                    <span class="skill-tag">Excel</span>
+                </div>
+
+                <p class="match-bio">Helping aspiring analysts master financial modeling and investment strategies.</p>
+
+                <div class="match-percentage">
+                    <div class="percentage-value">85%</div>
+                    <div class="percentage-label">Match Score</div>
+                </div>
+
+                <div class="match-actions">
+                    <button class="btn-primary" onclick="sendConnectionRequest('Michael Park')">Connect</button>
+                    <button class="btn-secondary" onclick="viewProfile('Michael Park')">👁️</button>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <span class="match-badge">Available</span>
+                <div class="match-avatar">👩</div>
+                <h3 class="match-name">Emma Wilson</h3>
+                <p class="match-title">HR Director • Business</p>
+                
+                <div class="match-stats">
+                    <div class="stat">
+                        <div class="stat-value">11+</div>
+                        <div class="stat-label">Years Exp.</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">4.8</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">98</div>
+                        <div class="stat-label">Sessions</div>
+                    </div>
+                </div>
+
+                <div class="match-skills">
+                    <span class="skill-tag">Talent Development</span>
+                    <span class="skill-tag">Leadership</span>
+                    <span class="skill-tag">Culture</span>
+                </div>
+
+                <p class="match-bio">Specialist in career development and organizational behavior. Love helping people reach their potential.</p>
+
+                <div class="match-percentage">
+                    <div class="percentage-value">87%</div>
+                    <div class="percentage-label">Match Score</div>
+                </div>
+
+                <div class="match-actions">
+                    <button class="btn-primary" onclick="sendConnectionRequest('Emma Wilson')">Connect</button>
+                    <button class="btn-secondary" onclick="viewProfile('Emma Wilson')">👁️</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToDashboard() {
+            const role = localStorage.getItem('role');
+            if (role === 'Mentor') {
+                window.location.href = './mentor-dashboard.html';
+            } else {
+                window.location.href = './mentee-dashboard.html';
+            }
+        }
+
+        // Customize page based on role
+        window.addEventListener('DOMContentLoaded', function() {
+            const role = localStorage.getItem('role');
+            
+            if (role === 'Mentor') {
+                // Mentor looking for mentees
+                document.getElementById('pageTitle').textContent = 'Find Mentees';
+                document.getElementById('pageDescription').textContent = 'Connect with passionate learners who need your expertise';
+                
+                // Update search placeholder
+                document.getElementById('searchInput').placeholder = 'Search by name, goals, or interests...';
+                
+                // Update filter labels (you can customize this further)
+                document.querySelector('#industryFilter option[value=""]').textContent = 'All Interests';
+            } else {
+                // Mentee looking for mentors
+                document.getElementById('pageTitle').textContent = 'Find Mentors';
+                document.getElementById('pageDescription').textContent = 'Connect with experienced professionals to guide your journey';
+            }
+        });
+
+        function goToProfile() {
+            window.location.href = './profile.html';
+        }
+
+        function goToMessages() {
+            window.location.href = './messaging.html';
+        }
+
+        function sendConnectionRequest(name) {
+            alert(`Connection request sent to ${name}! They will be notified.`);
+        }
+
+        function viewProfile(name) {
+            alert(`Viewing ${name}'s full profile...`);
+        }
+
+        function searchMatches() {
+            const query = document.getElementById('searchInput').value;
+            if (query.trim()) {
+                alert(`Searching for: ${query}`);
+            }
+        }
+
+        function applyFilters() {
+            const industry = document.getElementById('industryFilter').value;
+            const experience = document.getElementById('experienceFilter').value;
+            const availability = document.getElementById('availabilityFilter').value;
+            
+            console.log('Filters applied:', { industry, experience, availability });
+            alert('Filters applied! Results updated.');
+        }
+
+        function sortMatches(sortBy) {
+            alert(`Sorting by: ${sortBy}`);
+        }
+    </script>
+</body>
+</html>

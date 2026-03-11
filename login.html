@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentor - Mentee Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #a8e6cf, #dcedc1);
+        }
+
+        .outerbox {
+            width: 350px;
+            background-color: white;
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background-color: #a8e6cf;
+            border-radius: 50%;
+            margin: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .outerbox h2 {
+            margin-top: 15px;
+            color: #3e6b4f;
+        }
+
+        .outerbox h4 {
+            margin-top: 5px;
+            font-weight: normal;
+            color: #7fae92;
+        }
+
+        .floating-label {
+            position: relative;
+            margin-top: 25px;
+            width: 100%;
+        }
+
+        .floating-label input {
+            width: 100%;
+            padding: 15px 15px;
+            font-size: 16px;
+            border-radius: 12px;
+            border: 1px solid #7fae92;
+            background-color: #a8e6cf23;
+            text-align: left;
+            outline: none;
+        }
+
+        .floating-label label {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7fae92;
+            font-size: 16px;
+            pointer-events: none;
+            transition: 0.3s ease all;
+            background-color: white;
+            padding: 0 5px;
+        }
+
+        .floating-label input:focus + label,
+        .floating-label input:not(:placeholder-shown) + label {
+            top: -10px;
+            font-size: 12px;
+            color: #3e6b4f;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #7fae92;
+            transition: color 0.3s;
+        }
+
+        .password-toggle:hover {
+            color: #3e6b4f;
+        }
+
+        .password-toggle svg {
+            width: 20px;
+            height: 20px;
+            display: block;
+        }
+
+        .login button {
+            width: 100%;
+            margin-top: 35px;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 15px;
+            border: 2px solid #7fae92;
+            background-color: #7fae92;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login button:hover {
+            background-color: white;
+            color: #7fae92;
+        }
+
+        .signup {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #7fae92;
+        }
+
+        .signup a {
+            text-decoration: none;
+            color: #3e6b4f;
+            font-weight: bold;
+        }
+
+        .signup a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="outerbox">
+        <div class="logo">L</div>
+        <h2>Mentor - Mentee</h2>
+        <h4>Enter your career path</h4>
+
+        <div class="floating-label">
+            <input type="text" placeholder=" " required>
+            <label>Username</label>
+        </div>
+
+        <div class="floating-label">
+            <input type="password" id="password" placeholder=" " required>
+            <label>Password</label>
+            <span class="password-toggle" onclick="togglePassword()">
+                <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+            </span>
+        </div>
+
+        <div class="login">
+            <button onclick="handleLogin()">Login</button>
+        </div>
+
+        <div class="signup">
+            Don't have an account? <a href="#" onclick="redirectToSignup()">Sign up</a>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.innerHTML = `
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                `;
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.innerHTML = `
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                `;
+            }
+        }
+
+        function handleLogin() {
+            const username = document.querySelector('input[type="text"]').value;
+            const password = document.getElementById('password').value;
+            
+            // Basic validation
+            if (!username || !password) {
+                alert('Please enter both username and password!');
+                return;
+            }
+            
+            // Get existing role or ask user to select
+            let userRole = localStorage.getItem('role');
+            
+            // If no role exists, ask them to choose
+            if (!userRole) {
+                const isMentor = confirm('Are you logging in as a Mentor?\n\nClick OK for Mentor\nClick Cancel for Mentee');
+                userRole = isMentor ? 'Mentor' : 'Mentee';
+            }
+            
+            // IMPORTANT: Set all user data BEFORE redirecting
+            localStorage.setItem('username', username);
+            localStorage.setItem('role', userRole);
+            localStorage.setItem('fullName', username);
+            localStorage.setItem('email', username + '@example.com');
+            
+            alert(`Login successful! Welcome back, ${userRole}!`);
+            
+            // Small delay to ensure localStorage is set
+            setTimeout(() => {
+                // Redirect to role-specific dashboard
+                if (userRole === 'Mentor') {
+                    window.location.href = '../dashboard/mentor-dashboard.html';
+                } else {
+                    window.location.href = '../dashboard/mentee-dashboard.html';
+                }
+            }, 100);
+        }
+
+        function redirectToSignup() {
+            // This will redirect to your signup page in the signup page folder
+            window.location.href = '../signup page/signUp.html';
+        }
+    </script>
+</body>
+</html>

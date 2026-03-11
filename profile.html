@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Mentor Mentee</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #a8e6cf, #dcedc1);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: white;
+            padding: 20px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .navbar-logo {
+            width: 50px;
+            height: 50px;
+            background-color: #a8e6cf;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .navbar-title {
+            font-size: 24px;
+            color: #3e6b4f;
+            font-weight: 600;
+        }
+
+        .navbar-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background: transparent;
+            color: #3e6b4f;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            color: #7fae92;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .profile-header {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a8e6cf, #7fae92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            margin: 0 auto 20px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .avatar-upload {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 40px;
+            height: 40px;
+            background: #3e6b4f;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .profile-name {
+            font-size: 32px;
+            color: #3e6b4f;
+            margin-bottom: 10px;
+        }
+
+        .profile-role {
+            display: inline-block;
+            padding: 8px 20px;
+            background: #a8e6cf;
+            color: #3e6b4f;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #3e6b4f;
+        }
+
+        .stat-label {
+            color: #7fae92;
+            font-size: 14px;
+        }
+
+        .profile-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #3e6b4f;
+        }
+
+        .edit-btn {
+            padding: 8px 20px;
+            background: transparent;
+            color: #7fae92;
+            border: 2px solid #7fae92;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .edit-btn:hover {
+            background: #7fae92;
+            color: white;
+        }
+
+        .save-btn {
+            padding: 10px 30px;
+            background: #7fae92;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .save-btn:hover {
+            background: #3e6b4f;
+        }
+
+        .info-row {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 20px;
+            margin-bottom: 15px;
+            align-items: start;
+        }
+
+        .info-label {
+            color: #7fae92;
+            font-weight: 600;
+        }
+
+        .info-value {
+            color: #3e6b4f;
+        }
+
+        .bio-text {
+            color: #3e6b4f;
+            line-height: 1.6;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            padding: 8px 16px;
+            background: #a8e6cf;
+            color: #3e6b4f;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .experience-item, .education-item {
+            padding: 20px;
+            background: #f9fdf9;
+            border-radius: 12px;
+            border-left: 4px solid #7fae92;
+            margin-bottom: 15px;
+        }
+
+        .item-title {
+            color: #3e6b4f;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .item-subtitle {
+            color: #7fae92;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .item-period {
+            color: #7fae92;
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #3e6b4f;
+            background: white;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #7fae92;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            color: #7fae92;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .add-btn {
+            padding: 10px 20px;
+            background: transparent;
+            color: #7fae92;
+            border: 2px dashed #7fae92;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .add-btn:hover {
+            background: #f9fdf9;
+        }
+
+        .edit-mode {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .info-row {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand" onclick="goToDashboard()">
+            <div class="navbar-logo">L</div>
+            <span class="navbar-title">Mentor - Mentee</span>
+        </div>
+        <div class="navbar-actions">
+            <button class="nav-btn" onclick="goToDashboard()">Dashboard</button>
+            <button class="nav-btn" onclick="goToMessages()">Messages</button>
+            <button class="nav-btn" onclick="goToSettings()">Settings</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="profile-header">
+            <div class="profile-avatar" onclick="changeAvatar()">
+                👤
+                <div class="avatar-upload">📷</div>
+            </div>
+            <h1 class="profile-name" id="displayName">John Doe</h1>
+            <span class="profile-role" id="displayRole">Mentee</span>
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Connections</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">45</div>
+                    <div class="stat-label">Sessions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">23</div>
+                    <div class="stat-label">Goals</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <div class="section-header">
+                <h2 class="section-title">About Me</h2>
+                <button class="edit-btn" onclick="toggleEdit('about')">Edit</button>
+            </div>
+            <div id="aboutView">
+                <p class="bio-text" id="bioDisplay">Passionate about technology and continuous learning. Looking to connect with experienced mentors in the software development field to accelerate my career growth.</p>
+            </div>
+            <div id="aboutEdit" class="edit-mode">
+                <textarea id="bioInput" placeholder="Tell us about yourself...">Passionate about technology and continuous learning. Looking to connect with experienced mentors in the software development field to accelerate my career growth.</textarea>
+                <button class="save-btn" onclick="saveEdit('about')" style="margin-top: 10px;">Save Changes</button>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <div class="section-header">
+                <h2 class="section-title">Personal Information</h2>
+                <button class="edit-btn" onclick="toggleEdit('info')">Edit</button>
+            </div>
+            <div id="infoView">
+                <div class="info-row">
+                    <span class="info-label">Email:</span>
+                    <span class="info-value" id="emailDisplay">john.doe@example.com</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Location:</span>
+                    <span class="info-value" id="locationDisplay">San Francisco, CA</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Industry:</span>
+                    <span class="info-value" id="industryDisplay">Technology</span>
+                </div>
+                <div class="info-row" id="experienceRow">
+                    <span class="info-label">Years of Experience:</span>
+                    <span class="info-value" id="experienceDisplay">3 years</span>
+                </div>
+                <div class="info-row" id="mentorRateRow" style="display: none;">
+                    <span class="info-label">Hourly Rate:</span>
+                    <span class="info-value" id="rateDisplay">$75/hour</span>
+                </div>
+                <div class="info-row" id="availabilityRow" style="display: none;">
+                    <span class="info-label">Availability:</span>
+                    <span class="info-value" id="availabilityDisplay">Weekends & Evenings</span>
+                </div>
+                <div class="info-row" id="careerGoalRow" style="display: none;">
+                    <span class="info-label">Career Goal:</span>
+                    <span class="info-value" id="careerGoalDisplay">Become a Senior Developer</span>
+                </div>
+            </div>
+            <div id="infoEdit" class="edit-mode">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="emailInput" value="john.doe@example.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Location</label>
+                    <input type="text" id="locationInput" value="San Francisco, CA">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Industry</label>
+                    <input type="text" id="industryInput" value="Technology">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Years of Experience</label>
+                    <input type="text" id="experienceInput" value="3 years">
+                </div>
+                <button class="save-btn" onclick="saveEdit('info')">Save Changes</button>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <div class="section-header">
+                <h2 class="section-title">Skills & Interests</h2>
+                <button class="edit-btn" onclick="alert('Edit skills feature coming soon!')">Edit</button>
+            </div>
+            <div class="skill-tags">
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">React</span>
+                <span class="skill-tag">Node.js</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">Leadership</span>
+                <span class="skill-tag">Communication</span>
+                <span class="skill-tag">Project Management</span>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <div class="section-header">
+                <h2 class="section-title">Experience</h2>
+                <button class="edit-btn" onclick="alert('Add experience feature coming soon!')">Add</button>
+            </div>
+            <div class="experience-item">
+                <div class="item-title">Software Developer</div>
+                <div class="item-subtitle">Tech Solutions Inc.</div>
+                <div class="item-period">Jan 2022 - Present</div>
+            </div>
+            <div class="experience-item">
+                <div class="item-title">Junior Developer</div>
+                <div class="item-subtitle">StartUp Hub</div>
+                <div class="item-period">Jun 2020 - Dec 2021</div>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <div class="section-header">
+                <h2 class="section-title">Education</h2>
+                <button class="edit-btn" onclick="alert('Add education feature coming soon!')">Add</button>
+            </div>
+            <div class="education-item">
+                <div class="item-title">Bachelor of Science in Computer Science</div>
+                <div class="item-subtitle">University of California</div>
+                <div class="item-period">2016 - 2020</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToDashboard() {
+            const role = localStorage.getItem('role');
+            if (role === 'Mentor') {
+                window.location.href = './mentor-dashboard.html';
+            } else {
+                window.location.href = './mentee-dashboard.html';
+            }
+        }
+
+        function goToMessages() {
+            window.location.href = './messaging.html';
+        }
+
+        function goToSettings() {
+            window.location.href = './settings.html';
+        }
+
+        function changeAvatar() {
+            alert('Avatar upload feature coming soon!');
+        }
+
+        function toggleEdit(section) {
+            const viewDiv = document.getElementById(section + 'View');
+            const editDiv = document.getElementById(section + 'Edit');
+            
+            if (editDiv.style.display === 'block') {
+                editDiv.style.display = 'none';
+                viewDiv.style.display = 'block';
+            } else {
+                editDiv.style.display = 'block';
+                viewDiv.style.display = 'none';
+            }
+        }
+
+        function saveEdit(section) {
+            if (section === 'about') {
+                const bioText = document.getElementById('bioInput').value;
+                document.getElementById('bioDisplay').textContent = bioText;
+            } else if (section === 'info') {
+                document.getElementById('emailDisplay').textContent = document.getElementById('emailInput').value;
+                document.getElementById('locationDisplay').textContent = document.getElementById('locationInput').value;
+                document.getElementById('industryDisplay').textContent = document.getElementById('industryInput').value;
+                document.getElementById('experienceDisplay').textContent = document.getElementById('experienceInput').value;
+            }
+            
+            toggleEdit(section);
+            alert('Profile updated successfully!');
+        }
+
+        // Load user data and customize based on role
+        window.onload = function() {
+            const username = localStorage.getItem('username') || localStorage.getItem('fullName') || 'John Doe';
+            const role = localStorage.getItem('role') || 'Mentee';
+            document.getElementById('displayName').textContent = username;
+            document.getElementById('displayRole').textContent = role;
+            
+            // Customize profile fields based on role
+            if (role === 'Mentor') {
+                // Show mentor-specific fields
+                document.getElementById('mentorRateRow').style.display = 'grid';
+                document.getElementById('availabilityRow').style.display = 'grid';
+                
+                // Update bio for mentor
+                document.getElementById('bioDisplay').textContent = 'Experienced professional passionate about guiding the next generation. Specialized in software development and career mentorship.';
+                document.getElementById('bioInput').value = 'Experienced professional passionate about guiding the next generation. Specialized in software development and career mentorship.';
+                
+                // Update stats
+                document.querySelector('.stat-label:contains("Connections")').textContent = 'Active Mentees';
+            } else {
+                // Show mentee-specific fields
+                document.getElementById('careerGoalRow').style.display = 'grid';
+                
+                // Update experience label for mentee
+                document.querySelector('#experienceRow .info-label').textContent = 'Experience Level:';
+                document.getElementById('experienceDisplay').textContent = 'Junior (3 years)';
+            }
+        };
+    </script>
+</body>
+</html>
